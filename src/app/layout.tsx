@@ -1,3 +1,4 @@
+import { NewYear } from "@/components/layout/NewYear";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/bodoni-moda";
 import "@fontsource-variable/bodoni-moda/wght-italic.css";
@@ -92,11 +93,12 @@ export default function RootLayout({
         </a>
 
         <MotionProvider>
+          <NewYear />
           <Header />
           <main id="main-content" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <Footer year={new Intl.DateTimeFormat("en-IN", { year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date())} />
           <WhatsAppButton />
         </MotionProvider>
 

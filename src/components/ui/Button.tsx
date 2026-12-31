@@ -7,9 +7,9 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--primary)] text-[#FAF7F2] border border-[var(--primary)] hover:bg-[var(--accent)] hover:border-[var(--accent)]",
+    "gala-button bg-[var(--primary)] text-[#FAF7F2] border border-[var(--primary)] hover:bg-[var(--accent)] hover:border-[var(--accent)]",
   secondary:
-    "bg-[var(--accent)] text-[#FAF7F2] border border-[var(--accent)] hover:bg-[var(--primary)] hover:border-[var(--primary)]",
+    "gala-button bg-[var(--accent)] text-[#FAF7F2] border border-[var(--accent)] hover:bg-[var(--primary)] hover:border-[var(--primary)]",
   outline:
     "bg-transparent text-[var(--foreground)] border border-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[#FAF7F2]",
   light:

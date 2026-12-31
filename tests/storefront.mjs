@@ -83,13 +83,13 @@ try {
           await logo.evaluate(img => img.decode());
           assert.ok(await logo.isVisible());
         }
-        await verifyLogo("dark");
+        await verifyLogo("light");
         if (width < 768) {
           await page.getByLabel("Open navigation menu").click();
-          await verifyLogo("dark", 1);
+          await verifyLogo("dark");
           await page.keyboard.press("Escape");
         }
-        await verifyLogo("light");
+        await verifyLogo("light", 1);
       }
       if (path === "/contact") {
         await page.locator('[name=fullName]').fill("Test Visitor");

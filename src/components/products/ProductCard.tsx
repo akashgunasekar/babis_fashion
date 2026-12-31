@@ -62,6 +62,7 @@ export function ProductCard({ product, onQuickView, priority = false }: ProductC
           )}
 
           {/* Subtle desktop Quick View hover bar */}
+          <span className="gala-badge" aria-hidden="true">✦ 2027</span>
           <div className="hidden md:flex absolute inset-x-0 bottom-0 translate-y-full items-center justify-center gap-2 bg-[#FAF7F2]/95 py-3 text-[11px] uppercase tracking-[0.2em] text-[var(--foreground)] border-t border-[var(--border)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0">
             <Eye size={14} strokeWidth={1.4} />
             <span>Quick View</span>

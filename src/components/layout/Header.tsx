@@ -79,7 +79,7 @@ export function Header() {
 
   return (
     <>
-      <div className="w-full bg-[var(--accent)] text-[#FAF7F2] text-center py-2 px-4">
+      <div className="gala-note w-full bg-[var(--accent)] text-[#FAF7F2] text-center py-2 px-4">
         <p className="text-[11px] tracking-[0.22em] uppercase font-normal">
           {siteConfig.announcement}
         </p>
@@ -198,7 +198,7 @@ export function Header() {
                 className="inline-flex items-center justify-center py-1 transition-opacity duration-200 hover:opacity-80"
               >
                 <Image
-                  src="/images/brand/new_dark_logo.png"
+                  src="/images/brand/new_light_logo.png"
                   alt="Babi's Fashion"
                   width={434}
                   height={145}

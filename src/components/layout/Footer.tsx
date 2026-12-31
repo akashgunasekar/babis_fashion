@@ -9,8 +9,7 @@ import { siteConfig } from "@/config/site";
 import { buildGeneralWhatsAppUrl, isWhatsAppConfigured } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 
-export function Footer() {
-  const year = new Date().getFullYear();
+export function Footer({ year }: { year: string }) {
   const configured = isWhatsAppConfigured();
   const whatsappUrl = buildGeneralWhatsAppUrl();
 
