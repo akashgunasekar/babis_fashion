@@ -318,7 +318,7 @@ body header nav a:hover { background-color:#292115; }
 .gala-rain i {
   position:absolute; top:-14px; width:4px; height:9px;
   background:linear-gradient(#fff2b3,#d59a32); opacity:.78;
-  animation:shower linear infinite;
+  animation:shower var(--festive-duration) linear infinite;
 }
 .gala-rain i:nth-child(3n) { width:6px; height:6px; border-radius:50%; }
 .gala-rain i:nth-child(even) { --drift:-48px; }
@@ -342,14 +342,31 @@ article:hover .gala-badge { opacity:0; }
   8% { opacity:1; }
   40%,99% { opacity:0; scale:1.15; }
 }
+@keyframes mobile-salute {
+  0% { opacity:0; transform:scale(.08); }
+  10% { opacity:1; transform:scale(.57); }
+  52% { opacity:.9; transform:scale(1); }
+  76%,100% { opacity:0; transform:scale(1.22); }
+}
 @keyframes shower {
-  to { transform:translate(var(--drift,48px),calc(100dvh + 20px)) rotate(620deg) rotateY(720deg); }
+  to { transform:translate(var(--drift,48px),calc(100vh + 20px)) rotate(620deg) rotateY(720deg); }
 }
 @keyframes gild { to { background-position:160% 0; } }
 @keyframes glint { from { opacity:.45; scale:.7; } to { text-shadow:0 0 9px gold; scale:1.15; } }
 @media(max-width:760px) {
-  .gala-rain i:nth-child(n+17), .gala-sky svg:nth-child(2), .gala-sky svg:nth-child(3) { display:none; }
-  .gala-sky svg { width:64px; }
+  .gala-rain i:nth-child(n+29), .gala-sky svg:nth-child(2), .gala-sky svg:nth-child(3) { display:none; }
+  .gala-sky svg {
+    width:clamp(62px,18vw,92px); stroke:#ffe394; stroke-width:1.8;
+    --festive-duration:2.8s; animation:mobile-salute 2.8s ease-out infinite;
+  }
+  .gala-sky svg:first-child { left:9% !important; animation-delay:-1.4s !important; }
+  .gala-sky svg:last-child { left:89% !important; }
+  .gala-rain i {
+    width:5px; height:11px; opacity:.94;
+    background:linear-gradient(135deg,#fff4bd,#ffc743 55%,#b67a10);
+    box-shadow:0 0 3px #edb63888;
+  }
+  .gala span { animation-duration:3s; background-image:linear-gradient(110deg,#e2aa3e 32%,#fff 50%,#e2aa3e 68%); }
   .gala span::before,.gala span::after { display:none; }
   .gala button { width:36px; }
   .gala-note p { font-size:9px; }
@@ -358,7 +375,12 @@ article:hover .gala-badge { opacity:0; }
 body:has(.gala[data-paused=true]) .gala-badge::after { animation-play-state:paused; }
 .gala[data-paused=true] .gala-rain { display:none; }
 @media(prefers-reduced-motion:reduce) {
-  .gala-rain, .gala button { display:none; }
-  .gala *, .gala span::before, .gala span::after, .gala-badge::after { animation:none; }
-  .gala-sky svg { opacity:.5; }
+  .gala:not([data-play=true]) .gala-rain { display:none; }
+  .gala:not([data-play=true]) .gala-sky svg { animation:none; opacity:.6; }
+  .gala:not([data-play=true]) span, .gala span::before, .gala span::after, .gala-badge::after { animation:none; }
+  /* Only restore the explicitly requested festive animations. */
+  .gala[data-play=true] :is(svg, span, i) {
+    animation-duration:var(--festive-duration,4s) !important;
+    animation-iteration-count:infinite !important;
+  }
 }
