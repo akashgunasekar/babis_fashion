@@ -98,7 +98,7 @@ export default function RootLayout({
           <main id="main-content" className="flex-1">
             {children}
           </main>
-          <Footer year={new Intl.DateTimeFormat("en-IN", { year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date())} />
+          <Footer year="2027" />
           <WhatsAppButton />
         </MotionProvider>
 
